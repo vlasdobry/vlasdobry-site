@@ -120,6 +120,10 @@ function run() {
     if (!mustBundleContain(marker)) hasErrors = true;
   }
 
+  if (!mustExist('blog/web4hotel.xml')) hasErrors = true;
+  if (!mustContain('blog/web4hotel.xml', '<rss version="2.0"')) hasErrors = true;
+  if (!mustContain('blog/web4hotel.xml', 'https://vlasdobry.ru/blog/web4hotel.xml')) hasErrors = true;
+
   const ruSlugs = loadBlogSlugs('ru');
   const enSlugs = loadBlogSlugs('en');
 
