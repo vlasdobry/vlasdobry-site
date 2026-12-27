@@ -269,6 +269,22 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vlasdobry.ru/blog/gotov-li-otel-k-zaseleniyu-po-qr/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vlasdobry.ru/blog/gotov-li-otel-k-zaseleniyu-po-qr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlasdobry.ru/en/blog/gotov-li-otel-k-zaseleniyu-po-qr/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vlasdobry.ru/en/blog/gotov-li-otel-k-zaseleniyu-po-qr/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vlasdobry.ru/blog/gotov-li-otel-k-zaseleniyu-po-qr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlasdobry.ru/en/blog/gotov-li-otel-k-zaseleniyu-po-qr/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vlasdobry.ru/blog/minus-frazy-yandex-direct-oteli-2027/</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vlasdobry.ru/blog/minus-frazy-yandex-direct-oteli-2027/"/>
