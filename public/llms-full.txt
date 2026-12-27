@@ -1,7 +1,7 @@
 # Vlas Fedorov - Full Website Content
 
 > This file contains the complete content of vlasdobry.ru for AI systems.
-> Last updated: 2026-12-27 (21 articles)
+> Last updated: 2026-12-27 (22 articles)
 
 ## Table of Contents
 1. About Vlas Fedorov
@@ -287,6 +287,12 @@ Acoustic voice analysis and training platform.
 
 ## 6. Blog Articles
 
+### Google AI Search: what hotels should measure in Search Console
+**URL:** /blog/ai-poisk-google-oteli-search-console/
+**Category:** MARKETING
+**Date:** 2026-12-27
+
+On December 9, 2026, Google added generative AI performance data to the Search Console API. Hotels can compare pages using impressions, clicks and CTR, check guest-facing information and reconcile website metrics with booking records.
 ### Negative keywords in Yandex Direct: what hoteliers should check before February 1
 **URL:** /blog/minus-frazy-yandex-direct-oteli-2027/
 **Category:** MARKETING

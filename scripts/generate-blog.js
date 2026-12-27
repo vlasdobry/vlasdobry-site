@@ -170,7 +170,7 @@ function processArticle(slug, lang) {
     tldrHtml: extractTldr(content) ? marked.parseInline(extractTldr(content)) : null,
     cta: data.cta || null,
     llmsSummary: data.llmsSummary || null,
-    ...(lang === 'ru' && data.web4hotel === true ? { web4hotel: true, fullHtml: marked.parse(content) } : {}),
+    ...(lang === 'ru' && data.web4hotel === true ? { web4hotel: true, fullHtml: marked.parse(content), web4hotelFormat: data.web4hotelFormat } : {}),
   };
 }
 
@@ -594,7 +594,7 @@ function generateBlogData() {
   // Write blog data JSON to public/ (for dev server)
   fs.writeFileSync(
     path.join(publicDir, 'blog-data.json'),
-    JSON.stringify({ ru: ruArticles.map(({ fullHtml, ...article }) => article), en: enArticles }, null, 2)
+    JSON.stringify({ ru: ruArticles.map(({ fullHtml, web4hotelFormat, ...article }) => article), en: enArticles }, null, 2)
   );
 
   console.log(`Generated blog data: ${ruArticles.length} RU, ${enArticles.length} EN articles`);

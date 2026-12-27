@@ -1,6 +1,54 @@
 {
   "ru": [
     {
+      "slug": "ai-poisk-google-oteli-search-console",
+      "title": "AI-поиск Google: что отелю измерять в Search Console",
+      "description": "Google расширил отчёты по AI-поиску: теперь можно отдельно изучать показы, клики и CTR. Как отелю использовать эти данные, что проверить на сайте и почему они ещё не говорят о полученной выручке.",
+      "date": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "category": "marketing",
+      "tags": [
+        "отели",
+        "Google Search Console",
+        "SEO",
+        "аналитика"
+      ],
+      "relatedService": "/for-hotels",
+      "cover": "cover.jpg",
+      "series": null,
+      "readingTime": 3,
+      "toc": [
+        {
+          "id": "какие-данные-появились",
+          "text": "Какие данные появились",
+          "level": 2
+        },
+        {
+          "id": "что-проверить-на-сайте-отеля",
+          "text": "Что проверить на сайте отеля",
+          "level": 2
+        },
+        {
+          "id": "не-складывайте-показатели-разных-отчётов",
+          "text": "Не складывайте показатели разных отчётов",
+          "level": 2
+        },
+        {
+          "id": "нужен-ли-отелю-llmstxt",
+          "text": "Нужен ли отелю llms.txt?",
+          "level": 2
+        }
+      ],
+      "hasFaq": false,
+      "content": "<p>Отель может появляться в ответе Google AI Mode на вопрос о семейном отдыхе, парковке или ближайшем SPA. Но как узнать, какие страницы действительно видят потенциальные гости и переходят ли они на сайт?</p>\n<p>9 декабря Google расширил Search Console API: показатели генеративных функций поиска теперь можно получать отдельно от общего отчёта. Это позволяет включить их в регулярную аналитику отеля.</p>\n<h2 id=\"какие-данные-появились\">Какие данные появились</h2>\n<p>В отчёте по генеративным функциям поиска доступны:</p>\n<ul>\n<li><strong>Показы:</strong> сколько раз ссылка на сайт учитывалась в таких результатах.</li>\n<li><strong>Клики:</strong> сколько переходов из них получил сайт.</li>\n<li><strong>CTR:</strong> отношение кликов к показам.</li>\n</ul>\n<p>Через API можно разбить данные по страницам, датам, устройствам и странам. История доступна начиная с 18 мая 2026 года. Средняя позиция и отдельные поисковые запросы в этой выборке не предоставляются. В разделе Insights Google постепенно добавляет группы похожих запросов и долю показов по ним; эта возможность может быть доступна ещё не всем. Если отдельного отчёта нет, проверьте настройки участия в генеративных функциях поиска: справка Google также указывает на недостаток показов как возможную причину. Данные приложения Gemini в этот отчёт не входят.</p>\n<h2 id=\"что-проверить-на-сайте-отеля\">Что проверить на сайте отеля</h2>\n<p>Представим загородный отель с бассейном и бесплатной парковкой. В Search Console стоит сравнить страницы номеров, услуг и ответы на вопросы гостей, а не только главную.</p>\n<ol>\n<li>Выберите сопоставимые периоды и посмотрите показы, клики и CTR по каждой странице.</li>\n<li>Если страница получает показы, но мало кликов, проверьте, отвечает ли её содержание на конкретные вопросы гостей: сезон работы бассейна, условия посещения, стоимость, парковка, ограничения.</li>\n<li>Проверьте индексирование, доступность информации без обязательного нажатия по элементам интерфейса и актуальность сведений. Понятно ли, что включено в тариф и как забронировать номер?</li>\n<li>Сопоставьте динамику органического трафика с переходами в модуль бронирования и подтверждёнными бронированиями. Учитывайте изменения цен, спроса и наличия номеров.</li>\n</ol>\n<figure>\n<img src=\"https://vlasdobry.ru/blog/ai-poisk-google-oteli-search-console/metrics-ru.jpg\" alt=\"Три уровня измерения: видимость в Google, действия на сайте и подтверждённые бронирования с оплатами\">\n<figcaption>Три уровня проверки. Данные разных систем не означают, что конкретная бронь получена из AI-поиска.</figcaption>\n</figure>\n\n<h2 id=\"не-складывайте-показатели-разных-отчётов\">Не складывайте показатели разных отчётов</h2>\n<p>Генеративная выборка по веб-поиску относится к общему поисковому трафику Google. Складывать её с общими показателями веб-поиска как дополнительный источник нельзя.</p>\n<p>Клики из AI-ответов не равны бронированиям. Search Console измеряет видимость и переходы; связь с оплаченной бронью нужно подтверждать данными аналитики и системы бронирования. Без надёжной атрибуции нельзя посчитать отдельную выручку именно из AI Mode или AI Overviews.</p>\n<h2 id=\"нужен-ли-отелю-llmstxt\">Нужен ли отелю llms.txt?</h2>\n<p>В обновлённом руководстве Google прямо поясняет: специальный файл llms.txt не используется для ранжирования или видимости в Google Search, включая генеративные функции. Для других систем он может иметь значение, но обещать рост показов Google после его добавления нет оснований.</p>\n<p>Начинать лучше с проверяемых вещей: индексирование, актуальные сведения об объекте, понятные условия бронирования и регулярный анализ страниц.</p>\n<p><strong>Источники:</strong> <a href=\"https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms\">анонс Search Console API от 9 декабря</a>, <a href=\"https://developers.google.com/search/blog/2026/12/search-generative-ai-insights\">обновление отчётов Search Console</a>, <a href=\"https://support.google.com/webmasters/answer/16984139\">справка по отчёту</a> и <a href=\"https://developers.google.com/search/docs/fundamentals/ai-optimization-guide\">руководство Google по AI-поиску</a>.</p>\n",
+      "faq": [],
+      "tldr": null,
+      "tldrHtml": null,
+      "cta": null,
+      "llmsSummary": "9 декабря 2026 года Google открыл в Search Console API отдельную выборку показов, кликов и CTR генеративных функций поиска. Практические шаги для отелей: сравнить посадочные страницы, проверить информацию для гостей и сопоставить аналитику сайта с фактическими бронированиями.",
+      "web4hotel": true
+    },
+    {
       "slug": "minus-frazy-yandex-direct-oteli-2027",
       "title": "Минус-фразы в Яндекс Директе: что проверить отельеру до 1 февраля",
       "description": "С 1 февраля 2027 года Яндекс Директ меняет правила минус-фраз. Где отель может потерять целевые показы или заплатить за лишние клики? Разбираю пример с бесплатной парковкой и пять шагов проверки кампаний.",
@@ -2061,6 +2109,53 @@
     }
   ],
   "en": [
+    {
+      "slug": "ai-poisk-google-oteli-search-console",
+      "title": "Google AI Search: what hotels should measure in Search Console",
+      "description": "Google has expanded its AI search reporting with clicks, impressions and CTR. Here's how hotels can use the data and why visibility is not the same as booking revenue.",
+      "date": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "category": "marketing",
+      "tags": [
+        "hotels",
+        "Google Search Console",
+        "SEO",
+        "analytics"
+      ],
+      "relatedService": "/for-hotels",
+      "cover": "cover.jpg",
+      "series": null,
+      "readingTime": 3,
+      "toc": [
+        {
+          "id": "what-the-reports-measure",
+          "text": "What the reports measure",
+          "level": 2
+        },
+        {
+          "id": "what-to-check-on-a-hotel-website",
+          "text": "What to check on a hotel website",
+          "level": 2
+        },
+        {
+          "id": "avoid-double-counting",
+          "text": "Avoid double-counting",
+          "level": 2
+        },
+        {
+          "id": "does-a-hotel-need-llmstxt",
+          "text": "Does a hotel need llms.txt?",
+          "level": 2
+        }
+      ],
+      "hasFaq": false,
+      "content": "<p>A hotel may appear in a Google AI Mode answer about a family holiday, parking or a nearby spa. But how do you tell which pages potential guests actually see and whether they reach your website?</p>\n<p>On December 9, Google expanded the Search Console API to make generative AI search performance available as a separate data selection. Hotels can now incorporate these metrics into regular reporting.</p>\n<h2 id=\"what-the-reports-measure\">What the reports measure</h2>\n<p>The generative AI performance reports include:</p>\n<ul>\n<li><strong>Impressions:</strong> how often a link to the site was counted in these results.</li>\n<li><strong>Clicks:</strong> clicks to the site from those results.</li>\n<li><strong>CTR:</strong> clicks divided by impressions.</li>\n</ul>\n<p>The API supports breakdowns by page, date, device and country. Historical data begins on May 18, 2026. Average position and individual query breakdowns are not included. Google is also gradually introducing grouped queries and impression share in the Insights report; not every property may have this feature yet. If the report is missing, check the property’s inclusion settings for generative search features; Google also cites insufficient impressions as a possible reason. The report excludes the Gemini app.</p>\n<h2 id=\"what-to-check-on-a-hotel-website\">What to check on a hotel website</h2>\n<p>Consider a countryside hotel with a pool and free parking. Rather than looking only at its homepage, compare room pages, service pages and answers to guest questions.</p>\n<ol>\n<li>Compare equivalent periods and look at impressions, clicks and CTR for individual pages.</li>\n<li>If a page earns impressions but few clicks, check whether it addresses guest questions about pool opening dates, access, cost, parking and restrictions.</li>\n<li>Check indexing, whether information is available without requiring interaction, and whether it is up to date. Is it clear what the rate covers and how to book?</li>\n<li>Compare organic traffic trends with booking engine visits and confirmed bookings, accounting for price changes, demand and room availability.</li>\n</ol>\n<figure>\n<img src=\"https://vlasdobry.ru/blog/ai-poisk-google-oteli-search-console/metrics-en.jpg\" alt=\"Three measurement levels: Google visibility, website activity, confirmed bookings and payments\">\n<figcaption>Three levels of measurement. Data from different systems does not by itself attribute a particular booking to AI search.</figcaption>\n</figure>\n\n<h2 id=\"avoid-double-counting\">Avoid double-counting</h2>\n<p>The generative AI selection for web search is part of Google&#39;s overall web search performance. Adding those metrics to total web search metrics as if they were another channel would double-count them.</p>\n<p>Clicks from AI answers are not bookings. Search Console measures visibility and clicks; analytics and booking records are needed to verify the connection with paid stays. Without reliable attribution, you cannot isolate revenue specifically from AI Mode or AI Overviews.</p>\n<h2 id=\"does-a-hotel-need-llmstxt\">Does a hotel need llms.txt?</h2>\n<p>Google&#39;s updated guide clarifies that llms.txt is not used to determine visibility in Google Search, including its generative AI features. Other systems may use such a file, but adding one is not evidence that Google impressions will increase.</p>\n<p>Start with what can be verified: indexing, current property information, clear booking conditions and regular page-level reporting.</p>\n<p><strong>Sources:</strong> <a href=\"https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms\">December 9 Search Console API announcement</a>, <a href=\"https://developers.google.com/search/blog/2026/12/search-generative-ai-insights\">Search Console reporting update</a>, <a href=\"https://support.google.com/webmasters/answer/16984139\">the report help page</a> and <a href=\"https://developers.google.com/search/docs/fundamentals/ai-optimization-guide\">Google&#39;s AI search guidance</a>.</p>\n",
+      "faq": [],
+      "tldr": null,
+      "tldrHtml": null,
+      "cta": null,
+      "llmsSummary": "On December 9, 2026, Google added generative AI performance data to the Search Console API. Hotels can compare pages using impressions, clicks and CTR, check guest-facing information and reconcile website metrics with booking records."
+    },
     {
       "slug": "minus-frazy-yandex-direct-oteli-2027",
       "title": "Negative keywords in Yandex Direct: what hoteliers should check before February 1",
