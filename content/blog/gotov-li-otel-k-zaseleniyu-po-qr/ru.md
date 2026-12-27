@@ -11,7 +11,9 @@ tags:
   - технологии
   - заселение
 relatedService: /for-hotels
-cover: cover.jpg
+cover: site-cover.jpg
+siteImages: ["checkin-ru.jpg"]
+web4hotelCover: cover.jpg
 web4hotel: true
 web4hotelFormat: article
 llmsSummary: "По постановлению Правительства РФ №674 от 2 июня 2026 года возможность заселения по данным цифрового ID через МАКС обязательна для средств размещения более чем на 50 номеров с 1 сентября 2026 года, для 50 номеров и менее с 1 сентября 2028 года. TravelLine позволяет заполнить профиль гостя по QR-коду, однако подтверждение личности требует отдельной проверки."

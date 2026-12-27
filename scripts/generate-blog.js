@@ -3,7 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import matter from 'gray-matter';
 import { marked } from 'marked';
-import { renderWeb4HotelRss } from './web4hotel-rss.mjs';
+import { renderWeb4HotelRss, siteImageHtml } from './web4hotel-rss.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const contentDir = path.join(__dirname, '..', 'content', 'blog');
@@ -144,7 +144,10 @@ function processArticle(slug, lang) {
   // Remove FAQ section from content (it's displayed as interactive accordion)
   cleanedContent = cleanedContent.replace(/##\s*(?:FAQ|Частые вопросы)\s*\n[\s\S]*?(?=\n##\s|$)/, '').trim();
 
-  let html = marked.parse(cleanedContent);
+  let html = siteImageHtml(marked.parse(cleanedContent), data.slug || slug, data.siteImages);
+  for (const name of data.siteImages || []) {
+    if (!fs.existsSync(path.join(publicDir, 'blog', data.slug || slug, `site-${name}`))) throw new Error(`Missing neutral site illustration: ${slug}/${name}`);
+  }
   html = addHeaderIds(html);
   html = wrapTables(html);
 
@@ -170,7 +173,7 @@ function processArticle(slug, lang) {
     tldrHtml: extractTldr(content) ? marked.parseInline(extractTldr(content)) : null,
     cta: data.cta || null,
     llmsSummary: data.llmsSummary || null,
-    ...(lang === 'ru' && data.web4hotel === true ? { web4hotel: true, fullHtml: marked.parse(content), web4hotelFormat: data.web4hotelFormat } : {}),
+    ...(lang === 'ru' && data.web4hotel === true ? { web4hotel: true, fullHtml: marked.parse(content), web4hotelFormat: data.web4hotelFormat, web4hotelCover: data.web4hotelCover } : {}),
   };
 }
 
@@ -594,7 +597,7 @@ function generateBlogData() {
   // Write blog data JSON to public/ (for dev server)
   fs.writeFileSync(
     path.join(publicDir, 'blog-data.json'),
-    JSON.stringify({ ru: ruArticles.map(({ fullHtml, web4hotelFormat, ...article }) => article), en: enArticles }, null, 2)
+    JSON.stringify({ ru: ruArticles.map(({ fullHtml, web4hotelFormat, web4hotelCover, ...article }) => article), en: enArticles }, null, 2)
   );
 
   console.log(`Generated blog data: ${ruArticles.length} RU, ${enArticles.length} EN articles`);
@@ -633,6 +636,17 @@ function generateBlogData() {
         fs.copyFileSync(coverSrc, path.join(articleDir, article.cover));
       }
       console.log(`Generated: /en/blog/${article.slug}/index.html`);
+    }
+
+    // Publish the separate VK cover only as an RSS asset. Keep the website cover
+    // (Open Graph, Twitter, schema, blog-data) on the website-specific URL.
+    for (const article of ruArticles.filter(a => a.web4hotel === true)) {
+      const name = article.web4hotelCover;
+      if (typeof name !== 'string' || !/^[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp|gif)$/i.test(name) || name === article.cover || article.cover === `/blog/${article.slug}/${name}`) {
+        throw new Error(`Separate Web4Hotel cover required: ${article.slug}`);
+      }
+      if (!fs.existsSync(path.join(distDir, 'blog', article.slug, article.cover))) throw new Error(`Missing separate website cover: ${article.slug}`);
+      fs.copyFileSync(path.join(contentDir, article.slug, name), path.join(distDir, 'blog', article.slug, name));
     }
 
     // RSS contains only explicitly approved Russian articles. Write after HTML and covers.

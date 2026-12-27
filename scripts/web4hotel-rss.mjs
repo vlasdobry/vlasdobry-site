@@ -5,8 +5,23 @@ const siteUrl = 'https://vlasdobry.ru';
 const imageTypes = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif' };
 const xml = value => String(value).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, '').replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[x]);
 
+// Legacy branded illustrations remain available for the unchanged RSS body;
+// the personal website renders the separately supplied neutral diagrams.
+export function siteImageHtml(html, slug, names) {
+  if (names === undefined) return html;
+  if (!Array.isArray(names) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error('Invalid site image overrides');
+  for (const name of names) {
+    if (typeof name !== 'string' || !/^[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp|gif)$/i.test(name)) throw new Error(`Invalid site image: ${slug}`);
+    const base = `${siteUrl}/blog/${slug}/`;
+    const before = `src="${base}${name}"`;
+    if (!html.includes(before)) throw new Error(`Site image not found: ${slug}/${name}`);
+    html = html.replaceAll(before, `src="${base}site-${name}"`);
+  }
+  return html;
+}
+
 function itemFor(article, distDir, now) {
-  const { slug, title, description, fullHtml, date, cover, web4hotelFormat } = article;
+  const { slug, title, description, fullHtml, date, cover, web4hotelCover, web4hotelFormat } = article;
   if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`Invalid RSS date: ${slug}`);
   const published = new Date(`${date}T00:00:00Z`);
   if (!Number.isFinite(+published) || published.toISOString().slice(0, 10) !== date) throw new Error(`Invalid RSS date: ${slug}`);
@@ -14,8 +29,8 @@ function itemFor(article, distDir, now) {
   if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error('Invalid RSS slug');
   if (typeof title !== 'string' || !title.trim() || typeof description !== 'string' || !description.trim()) throw new Error(`Missing RSS title or description: ${slug}`);
   if (typeof fullHtml !== 'string' || !fullHtml.trim()) throw new Error(`Missing full RSS article: ${slug}`);
-  if (typeof cover !== 'string' || !/^\/?[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)*$/.test(cover) || cover.split('/').some(part => part === '.' || part === '..')) throw new Error(`Invalid RSS cover: ${slug}`);
-  const imagePath = cover.startsWith('/') ? cover : `/blog/${slug}/${cover}`;
+  if (typeof web4hotelCover !== 'string' || !/^[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp|gif)$/i.test(web4hotelCover) || cover === web4hotelCover || cover === `/blog/${slug}/${web4hotelCover}`) throw new Error(`Invalid or shared Web4Hotel cover: ${slug}`);
+  const imagePath = `/blog/${slug}/${web4hotelCover}`;
   const mime = imageTypes[extname(imagePath).toLowerCase()];
   if (!mime) throw new Error(`Unsupported RSS cover: ${slug}`);
   const coverStat = statSync(join(distDir, imagePath.slice(1)));

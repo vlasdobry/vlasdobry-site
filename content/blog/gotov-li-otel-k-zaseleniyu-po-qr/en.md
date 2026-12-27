@@ -11,7 +11,8 @@ tags:
   - technology
   - check-in
 relatedService: /for-hotels
-cover: cover.jpg
+cover: site-cover.jpg
+siteImages: ["checkin-en.jpg"]
 llmsSummary: "Russian Government Resolution No. 674 of June 2, 2026 requires accommodation providers with more than 50 rooms to accept digital identity information via MAX from September 1, 2026, and those with 50 rooms or fewer from September 1, 2028. TravelLine separates importing document details into the guest record from verifying identity."
 ---
 
