@@ -1,7 +1,7 @@
 # Vlas Fedorov - Full Website Content
 
 > This file contains the complete content of vlasdobry.ru for AI systems.
-> Last updated: 2026-05-19 (20 articles)
+> Last updated: 2026-12-27 (21 articles)
 
 ## Table of Contents
 1. About Vlas Fedorov
@@ -287,6 +287,12 @@ Acoustic voice analysis and training platform.
 
 ## 6. Blog Articles
 
+### Negative keywords in Yandex Direct: what hoteliers should check before February 1
+**URL:** /blog/minus-frazy-yandex-direct-oteli-2027/
+**Category:** MARKETING
+**Date:** 2026-12-27
+
+Yandex Direct changes its handling of overlapping negative keywords on February 1, 2027. Includes a hotel parking example, campaign checklist and confirmed-booking metrics.
 ### Performance Max vs Search: What Works Better for Local Business — An Appliance Repair Case Study from the Bay Area
 **URL:** /blog/pmax-vs-search-local-business/
 **Category:** PPC

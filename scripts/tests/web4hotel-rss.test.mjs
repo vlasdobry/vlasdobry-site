@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { renderWeb4HotelRss } from '../web4hotel-rss.mjs';
 
 const now = new Date('2026-12-27T18:00:00Z');
-const article = { slug: 'hotel-news', title: 'Отели & «новости» <тест>', description: 'Коротко & по делу.', date: '2026-12-27', dateModified: '2026-12-28', cover: 'cover.jpg', web4hotel: true };
+const article = { slug: 'hotel-news', title: 'Отели & «новости» <тест>', description: 'Коротко & по делу.', fullHtml: '<h2>Что изменится</h2>\n<p>Первый абзац &amp; второй.</p>\n<ol><li>Проверить.</li></ol>\n<p>Последний абзац.</p>', date: '2026-12-27', dateModified: '2026-12-28', cover: 'cover.jpg', web4hotel: true };
 function fixture(t) {
   const dist = mkdtempSync(join(tmpdir(), 'web4hotel-rss-'));
   t.after(() => rmSync(dist, { recursive: true, force: true }));
@@ -26,7 +26,11 @@ test('approved items escape XML, use canonical stable GUID and date with real co
   const dist = fixture(t);
   const rss = renderWeb4HotelRss([article], dist, now);
   assert.match(rss, /Отели &amp; «новости» &lt;тест&gt;/);
-  assert.match(rss, /<description>Коротко &amp; по делу\.<\/description>/);
+  assert.match(rss, /xmlns:content="http:\/\/purl.org\/rss\/1.0\/modules\/content\/"/);
+  assert.match(rss, /<description>&lt;p&gt;&lt;img src=&quot;https:\/\/vlasdobry\.ru\/blog\/hotel-news\/cover\.jpg&quot;/);
+  assert.match(rss, /<description>[\s\S]*Первый абзац &amp;amp; второй\.[\s\S]*Последний абзац\.[\s\S]*<\/description>/);
+  assert.match(rss, /<content:encoded>&lt;h2&gt;Что изменится&lt;\/h2&gt;[\s\S]*&lt;li&gt;Проверить\.&lt;\/li&gt;[\s\S]*Последний абзац\.[\s\S]*<\/content:encoded>/);
+  assert.doesNotMatch(rss, /Коротко &amp; по делу/);
   assert.match(rss, /<guid isPermaLink="true">https:\/\/vlasdobry\.ru\/blog\/hotel-news\/<\/guid>/);
   assert.match(rss, /<pubDate>Sun, 27 Dec 2026 00:00:00 GMT<\/pubDate>/);
   assert.match(rss, /<enclosure url="https:\/\/vlasdobry\.ru\/blog\/hotel-news\/cover\.jpg" length="4" type="image\/jpeg"\/>/);
@@ -39,7 +43,7 @@ test('future articles and unapproved archive do not leak', t => {
 });
 test('invalid dates, invalid paths, missing output and duplicate GUIDs fail rather than emit broken posts', t => {
   const dist = fixture(t);
-  for (const bad of [{ date: '2026-02-31' }, { slug: '../secret' }, { cover: '../secret.jpg' }, { cover: 'missing.jpg' }, { title: '' }, { slug: 'missing-article' }]) {
+  for (const bad of [{ date: '2026-02-31' }, { slug: '../secret' }, { cover: '../secret.jpg' }, { cover: 'missing.jpg' }, { title: '' }, { fullHtml: '' }, { fullHtml: undefined }, { slug: 'missing-article' }]) {
     assert.throws(() => renderWeb4HotelRss([{ ...article, ...bad }], dist, now));
   }
   assert.throws(() => renderWeb4HotelRss([article, article], dist, now));
