@@ -49,7 +49,7 @@ test('invalid dates, invalid paths, missing output and duplicate GUIDs fail rath
   assert.throws(() => renderWeb4HotelRss([article, article], dist, now));
 });
 
-test('native article has a complete short teaser, cover, and formatted full body', t => {
+test('native article supplies the formatted full body via both description and content:encoded', t => {
   const dist = fixture(t);
   const html = '<p>Первый абзац.</p>\n<h2>Что изменится</h2>\n<ol><li><strong>Проверить.</strong></li></ol>\n<figure><img src="https://vlasdobry.ru/blog/hotel-news/metrics.jpg" alt="Схема"><figcaption>Подпись.</figcaption></figure>\n<p>Последний абзац.</p>';
   const rss = renderWeb4HotelRss([{ ...article, fullHtml: html, web4hotelFormat: 'article' }], dist, now);
@@ -57,8 +57,10 @@ test('native article has a complete short teaser, cover, and formatted full body
     rss.split('<item>')[1].match(/<description>([\s\S]*?)<\/description>/)[1],
     rss.match(/<content:encoded>([\s\S]*?)<\/content:encoded>/)[1]
   ];
-  assert.match(description, /Коротко &amp;amp; по делу\./);
-  assert.doesNotMatch(description, /Последний абзац/);
+  assert.match(description, /^&lt;p&gt;&lt;img src=&quot;https:\/\/vlasdobry\.ru\/blog\/hotel-news\/cover\.jpg&quot;/);
+  assert.match(description, /&lt;h2&gt;Что изменится&lt;\/h2&gt;/);
+  assert.match(description, /&lt;ol&gt;&lt;li&gt;&lt;strong&gt;Проверить\.&lt;\/strong&gt;/);
+  assert.match(description, /metrics\.jpg[\s\S]*&lt;figcaption&gt;Подпись\.&lt;\/figcaption&gt;[\s\S]*Последний абзац\./);
   assert.match(content, /^&lt;figure&gt;&lt;img src=&quot;https:\/\/vlasdobry\.ru\/blog\/hotel-news\/cover\.jpg&quot;/);
   assert.match(content, /&lt;h2&gt;Что изменится&lt;\/h2&gt;/);
   assert.match(content, /&lt;ol&gt;&lt;li&gt;&lt;strong&gt;Проверить\.&lt;\/strong&gt;/);
