@@ -253,6 +253,22 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://vlasdobry.ru/blog/ai-poisk-google-oteli-search-console/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vlasdobry.ru/blog/ai-poisk-google-oteli-search-console/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlasdobry.ru/en/blog/ai-poisk-google-oteli-search-console/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vlasdobry.ru/en/blog/ai-poisk-google-oteli-search-console/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vlasdobry.ru/blog/ai-poisk-google-oteli-search-console/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vlasdobry.ru/en/blog/ai-poisk-google-oteli-search-console/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vlasdobry.ru/blog/minus-frazy-yandex-direct-oteli-2027/</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vlasdobry.ru/blog/minus-frazy-yandex-direct-oteli-2027/"/>

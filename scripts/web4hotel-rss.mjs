@@ -6,7 +6,7 @@ const imageTypes = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image
 const xml = value => String(value).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, '').replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[x]);
 
 function itemFor(article, distDir, now) {
-  const { slug, title, description, fullHtml, date, cover } = article;
+  const { slug, title, description, fullHtml, date, cover, web4hotelFormat } = article;
   if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`Invalid RSS date: ${slug}`);
   const published = new Date(`${date}T00:00:00Z`);
   if (!Number.isFinite(+published) || published.toISOString().slice(0, 10) !== date) throw new Error(`Invalid RSS date: ${slug}`);
@@ -20,7 +20,9 @@ function itemFor(article, distDir, now) {
   if (!mime) throw new Error(`Unsupported RSS cover: ${slug}`);
   const coverStat = statSync(join(distDir, imagePath.slice(1)));
   if (!coverStat.isFile() || !coverStat.size || !statSync(join(distDir, 'blog', slug, 'index.html')).isFile()) throw new Error(`Missing RSS article or cover: ${slug}`);
-  return { slug, published, title, fullHtml, imagePath, mime, bytes: coverStat.size };
+  if (web4hotelFormat !== undefined && web4hotelFormat !== 'article') throw new Error(`Invalid RSS format: ${slug}`);
+  if (web4hotelFormat === 'article' && description.length > 450) throw new Error(`RSS article teaser too long: ${slug}`);
+  return { slug, published, title, description, fullHtml, web4hotelFormat, imagePath, mime, bytes: coverStat.size };
 }
 
 // Only the explicitly approved Russian articles supplied by the blog generator.
@@ -35,8 +37,11 @@ export function renderWeb4HotelRss(articles, distDir, now = new Date()) {
     const link = `${siteUrl}/blog/${item.slug}/`;
     const image = `${siteUrl}${item.imagePath}`;
     // Ordinary importers can use description; native article readers can use content:encoded.
-    const fullDescription = `<p><img src="${image}" alt=""/></p>\n${item.fullHtml}`;
-    return `    <item>\n      <title>${xml(item.title)}</title>\n      <link>${xml(link)}</link>\n      <guid isPermaLink="true">${xml(link)}</guid>\n      <description>${xml(fullDescription)}</description>\n      <content:encoded>${xml(item.fullHtml)}</content:encoded>\n      <pubDate>${item.published.toUTCString()}</pubDate>\n      <enclosure url="${xml(image)}" length="${item.bytes}" type="${item.mime}"/>\n      <media:content url="${xml(image)}" type="${item.mime}" medium="image"/>\n    </item>`;
+    const coverHtml = `<p><img src="${image}" alt=""/></p>`;
+    const nativeArticle = item.web4hotelFormat === 'article';
+    const fullDescription = nativeArticle ? `${coverHtml}\n<p>${xml(item.description)}</p>` : `${coverHtml}\n${item.fullHtml}`;
+    const content = nativeArticle ? `<figure><img src="${image}" alt="${xml(item.title)}"/></figure>\n${item.fullHtml}` : item.fullHtml;
+    return `    <item>\n      <title>${xml(item.title)}</title>\n      <link>${xml(link)}</link>\n      <guid isPermaLink="true">${xml(link)}</guid>\n      <description>${xml(fullDescription)}</description>\n      <content:encoded>${xml(content)}</content:encoded>\n      <pubDate>${item.published.toUTCString()}</pubDate>\n      <enclosure url="${xml(image)}" length="${item.bytes}" type="${item.mime}"/>\n      <media:content url="${xml(image)}" type="${item.mime}" medium="image"/>\n    </item>`;
   });
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n  <channel>\n    <title>Web4Hotel — гостиничный маркетинг</title>\n    <link>${siteUrl}/blog/</link>\n    <description>Новости и аналитика гостиничного маркетинга от Власа Фёдорова.</description>\n    <language>ru</language>\n    <atom:link href="${siteUrl}/blog/web4hotel.xml" rel="self" type="application/rss+xml"/>\n${entries.join('\n')}${entries.length ? '\n' : ''}  </channel>\n</rss>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n  <channel>\n    <title>Web4Hotel — маркетинг отелей</title>\n    <link>${siteUrl}/blog/</link>\n    <description>Новости индустрии, продажи, аналитика и технологии гостиничного бизнеса.</description>\n    <language>ru</language>\n    <atom:link href="${siteUrl}/blog/web4hotel.xml" rel="self" type="application/rss+xml"/>\n${entries.join('\n')}${entries.length ? '\n' : ''}  </channel>\n</rss>\n`;
 }
