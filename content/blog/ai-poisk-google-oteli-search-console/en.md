@@ -11,7 +11,8 @@ tags:
   - SEO
   - analytics
 relatedService: /for-hotels
-cover: cover.jpg
+cover: site-cover.jpg
+siteImages: ["metrics-en.jpg"]
 llmsSummary: "On December 9, 2026, Google added generative AI performance data to the Search Console API. Hotels can compare pages using impressions, clicks and CTR, check guest-facing information and reconcile website metrics with booking records."
 ---
 

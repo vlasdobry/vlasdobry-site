@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { renderWeb4HotelRss } from '../web4hotel-rss.mjs';
 
 const now = new Date('2026-12-27T18:00:00Z');
-const article = { slug: 'hotel-news', title: 'Отели & «новости» <тест>', description: 'Коротко & по делу.', fullHtml: '<h2>Что изменится</h2>\n<p>Первый абзац &amp; второй.</p>\n<ol><li>Проверить.</li></ol>\n<p>Последний абзац.</p>', date: '2026-12-27', dateModified: '2026-12-28', cover: 'cover.jpg', web4hotel: true };
+const article = { slug: 'hotel-news', title: 'Отели & «новости» <тест>', description: 'Коротко & по делу.', fullHtml: '<h2>Что изменится</h2>\n<p>Первый абзац &amp; второй.</p>\n<ol><li>Проверить.</li></ol>\n<p>Последний абзац.</p>', date: '2026-12-27', dateModified: '2026-12-28', cover: 'site-cover.jpg', web4hotelCover: 'cover.jpg', web4hotel: true };
 function fixture(t) {
   const dist = mkdtempSync(join(tmpdir(), 'web4hotel-rss-'));
   t.after(() => rmSync(dist, { recursive: true, force: true }));
@@ -43,7 +43,7 @@ test('future articles and unapproved archive do not leak', t => {
 });
 test('invalid dates, invalid paths, missing output and duplicate GUIDs fail rather than emit broken posts', t => {
   const dist = fixture(t);
-  for (const bad of [{ date: '2026-02-31' }, { slug: '../secret' }, { cover: '../secret.jpg' }, { cover: 'missing.jpg' }, { title: '' }, { fullHtml: '' }, { fullHtml: undefined }, { slug: 'missing-article' }]) {
+  for (const bad of [{ date: '2026-02-31' }, { slug: '../secret' }, { web4hotelCover: '../secret.jpg' }, { web4hotelCover: 'missing.jpg' }, { web4hotelCover: undefined }, { web4hotelCover: 'site-cover.jpg' }, { web4hotelCover: 'cover.jpg', cover: 'cover.jpg' }, { title: '' }, { fullHtml: '' }, { fullHtml: undefined }, { slug: 'missing-article' }]) {
     assert.throws(() => renderWeb4HotelRss([{ ...article, ...bad }], dist, now));
   }
   assert.throws(() => renderWeb4HotelRss([article, article], dist, now));
@@ -65,4 +65,21 @@ test('native article supplies the formatted full body via both description and c
   assert.match(content, /&lt;h2&gt;Что изменится&lt;\/h2&gt;/);
   assert.match(content, /&lt;ol&gt;&lt;li&gt;&lt;strong&gt;Проверить\.&lt;\/strong&gt;/);
   assert.match(content, /metrics\.jpg[\s\S]*&lt;figcaption&gt;Подпись\.&lt;\/figcaption&gt;[\s\S]*Последний абзац\./);
+});
+
+test('website and Web4Hotel cover assets are independent; RSS retains the branded URL', t => {
+  const dist = fixture(t);
+  writeFileSync(join(dist, 'blog', article.slug, 'site-cover.jpg'), Buffer.from([255, 216, 1, 2, 255, 217]));
+  const rss = renderWeb4HotelRss([{ ...article, cover: 'site-cover.jpg', web4hotelCover: 'cover.jpg', web4hotelFormat: 'article' }], dist, now);
+  assert.doesNotMatch(rss, /site-cover\.jpg/);
+  assert.match(rss, /<enclosure url="https:\/\/vlasdobry\.ru\/blog\/hotel-news\/cover\.jpg" length="4"/);
+  assert.match(rss, /<media:content url="https:\/\/vlasdobry\.ru\/blog\/hotel-news\/cover\.jpg"/);
+});
+
+test('website inline image overrides leave the original RSS markup intact', async () => {
+  const { siteImageHtml } = await import('../web4hotel-rss.mjs');
+  const original = '<figure><img src="https://vlasdobry.ru/blog/hotel-news/metrics.jpg" alt="Схема"></figure>';
+  assert.equal(siteImageHtml(original, 'hotel-news', ['metrics.jpg']), original.replace('/metrics.jpg', '/site-metrics.jpg'));
+  assert.equal(siteImageHtml(original, 'hotel-news', undefined), original);
+  assert.throws(() => siteImageHtml(original, 'hotel-news', ['../private.jpg']));
 });

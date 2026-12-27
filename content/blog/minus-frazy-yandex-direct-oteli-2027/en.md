@@ -11,7 +11,7 @@ tags:
   - PPC
   - hotel marketing
 relatedService: /en/for-hotels
-cover: cover.jpg
+cover: site-cover.jpg
 llmsSummary: "Yandex Direct changes its handling of overlapping negative keywords on February 1, 2027. Includes a hotel parking example, campaign checklist and confirmed-booking metrics."
 ---
 

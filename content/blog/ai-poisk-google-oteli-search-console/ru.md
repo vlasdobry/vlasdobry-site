@@ -11,7 +11,9 @@ tags:
   - SEO
   - аналитика
 relatedService: /for-hotels
-cover: cover.jpg
+cover: site-cover.jpg
+siteImages: ["metrics-ru.jpg"]
+web4hotelCover: cover.jpg
 web4hotel: true
 web4hotelFormat: article
 llmsSummary: "9 декабря 2026 года Google открыл в Search Console API отдельную выборку показов, кликов и CTR генеративных функций поиска. Практические шаги для отелей: сравнить посадочные страницы, проверить информацию для гостей и сопоставить аналитику сайта с фактическими бронированиями."
