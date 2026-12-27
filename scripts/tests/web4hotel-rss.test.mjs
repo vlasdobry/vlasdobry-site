@@ -1,0 +1,46 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { renderWeb4HotelRss } from '../web4hotel-rss.mjs';
+
+const now = new Date('2026-12-27T18:00:00Z');
+const article = { slug: 'hotel-news', title: 'Отели & «новости» <тест>', description: 'Коротко & по делу.', date: '2026-12-27', dateModified: '2026-12-28', cover: 'cover.jpg', web4hotel: true };
+function fixture(t) {
+  const dist = mkdtempSync(join(tmpdir(), 'web4hotel-rss-'));
+  t.after(() => rmSync(dist, { recursive: true, force: true }));
+  mkdirSync(join(dist, 'blog', article.slug), { recursive: true });
+  writeFileSync(join(dist, 'blog', article.slug, 'index.html'), '<html>test</html>');
+  writeFileSync(join(dist, 'blog', article.slug, 'cover.jpg'), Buffer.from([255, 216, 255, 217]));
+  return dist;
+}
+
+test('empty and unapproved articles never emit items', t => {
+  const dist = fixture(t);
+  const rss = renderWeb4HotelRss([{ ...article, web4hotel: undefined }, { ...article, web4hotel: false }, { ...article, web4hotel: 'true' }], dist, now);
+  assert.match(rss, /<rss version="2\.0"/);
+  assert.doesNotMatch(rss, /<item>/);
+});
+test('approved items escape XML, use canonical stable GUID and date with real cover enclosure', t => {
+  const dist = fixture(t);
+  const rss = renderWeb4HotelRss([article], dist, now);
+  assert.match(rss, /Отели &amp; «новости» &lt;тест&gt;/);
+  assert.match(rss, /<description>Коротко &amp; по делу\.<\/description>/);
+  assert.match(rss, /<guid isPermaLink="true">https:\/\/vlasdobry\.ru\/blog\/hotel-news\/<\/guid>/);
+  assert.match(rss, /<pubDate>Sun, 27 Dec 2026 00:00:00 GMT<\/pubDate>/);
+  assert.match(rss, /<enclosure url="https:\/\/vlasdobry\.ru\/blog\/hotel-news\/cover\.jpg" length="4" type="image\/jpeg"\/>/);
+  assert.equal(rss, renderWeb4HotelRss([{ ...article, dateModified: '2027-01-03' }], dist, now));
+});
+test('future articles and unapproved archive do not leak', t => {
+  const dist = fixture(t);
+  const rss = renderWeb4HotelRss([{ ...article, date: '2027-01-01' }, { ...article, web4hotel: false }], dist, now);
+  assert.doesNotMatch(rss, /<item>/);
+});
+test('invalid dates, invalid paths, missing output and duplicate GUIDs fail rather than emit broken posts', t => {
+  const dist = fixture(t);
+  for (const bad of [{ date: '2026-02-31' }, { slug: '../secret' }, { cover: '../secret.jpg' }, { cover: 'missing.jpg' }, { title: '' }, { slug: 'missing-article' }]) {
+    assert.throws(() => renderWeb4HotelRss([{ ...article, ...bad }], dist, now));
+  }
+  assert.throws(() => renderWeb4HotelRss([article, article], dist, now));
+});

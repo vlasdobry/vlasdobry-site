@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import matter from 'gray-matter';
 import { marked } from 'marked';
+import { renderWeb4HotelRss } from './web4hotel-rss.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const contentDir = path.join(__dirname, '..', 'content', 'blog');
@@ -169,6 +170,7 @@ function processArticle(slug, lang) {
     tldrHtml: extractTldr(content) ? marked.parseInline(extractTldr(content)) : null,
     cta: data.cta || null,
     llmsSummary: data.llmsSummary || null,
+    ...(lang === 'ru' && data.web4hotel === true ? { web4hotel: true } : {}),
   };
 }
 
@@ -632,6 +634,10 @@ function generateBlogData() {
       }
       console.log(`Generated: /en/blog/${article.slug}/index.html`);
     }
+
+    // RSS contains only explicitly approved Russian articles. Write after HTML and covers.
+    fs.mkdirSync(path.join(distDir, 'blog'), { recursive: true });
+    fs.writeFileSync(path.join(distDir, 'blog', 'web4hotel.xml'), renderWeb4HotelRss(ruArticles, distDir));
 
     // Copy blog-data.json to dist as well
     fs.copyFileSync(
