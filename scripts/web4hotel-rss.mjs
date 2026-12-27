@@ -21,8 +21,7 @@ function itemFor(article, distDir, now) {
   const coverStat = statSync(join(distDir, imagePath.slice(1)));
   if (!coverStat.isFile() || !coverStat.size || !statSync(join(distDir, 'blog', slug, 'index.html')).isFile()) throw new Error(`Missing RSS article or cover: ${slug}`);
   if (web4hotelFormat !== undefined && web4hotelFormat !== 'article') throw new Error(`Invalid RSS format: ${slug}`);
-  if (web4hotelFormat === 'article' && description.length > 450) throw new Error(`RSS article teaser too long: ${slug}`);
-  return { slug, published, title, description, fullHtml, web4hotelFormat, imagePath, mime, bytes: coverStat.size };
+  return { slug, published, title, fullHtml, web4hotelFormat, imagePath, mime, bytes: coverStat.size };
 }
 
 // Only the explicitly approved Russian articles supplied by the blog generator.
@@ -36,10 +35,11 @@ export function renderWeb4HotelRss(articles, distDir, now = new Date()) {
     seen.add(item.slug);
     const link = `${siteUrl}/blog/${item.slug}/`;
     const image = `${siteUrl}${item.imagePath}`;
-    // Ordinary importers can use description; native article readers can use content:encoded.
+    // VK native articles were observed to use description rather than content:encoded.
+    // Put the entire semantic HTML body in both fields; preserve the legacy cover prefix.
     const coverHtml = `<p><img src="${image}" alt=""/></p>`;
     const nativeArticle = item.web4hotelFormat === 'article';
-    const fullDescription = nativeArticle ? `${coverHtml}\n<p>${xml(item.description)}</p>` : `${coverHtml}\n${item.fullHtml}`;
+    const fullDescription = `${coverHtml}\n${item.fullHtml}`;
     const content = nativeArticle ? `<figure><img src="${image}" alt="${xml(item.title)}"/></figure>\n${item.fullHtml}` : item.fullHtml;
     return `    <item>\n      <title>${xml(item.title)}</title>\n      <link>${xml(link)}</link>\n      <guid isPermaLink="true">${xml(link)}</guid>\n      <description>${xml(fullDescription)}</description>\n      <content:encoded>${xml(content)}</content:encoded>\n      <pubDate>${item.published.toUTCString()}</pubDate>\n      <enclosure url="${xml(image)}" length="${item.bytes}" type="${item.mime}"/>\n      <media:content url="${xml(image)}" type="${item.mime}" medium="image"/>\n    </item>`;
   });
