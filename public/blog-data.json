@@ -1,6 +1,54 @@
 {
   "ru": [
     {
+      "slug": "minus-frazy-yandex-direct-oteli-2027",
+      "title": "Минус-фразы в Яндекс Директе: что проверить отельеру до 1 февраля",
+      "description": "С 1 февраля 2027 года Яндекс Директ меняет правила минус-фраз. Где отель может потерять целевые показы или заплатить за лишние клики? Разбираю пример с бесплатной парковкой и пять шагов проверки кампаний.",
+      "date": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "category": "marketing",
+      "tags": [
+        "отели",
+        "Яндекс Директ",
+        "контекстная реклама",
+        "маркетинг"
+      ],
+      "relatedService": "/for-hotels",
+      "cover": "cover.jpg",
+      "series": null,
+      "readingTime": 2,
+      "toc": [
+        {
+          "id": "что-меняется",
+          "text": "Что меняется",
+          "level": 2
+        },
+        {
+          "id": "пример-из-гостиничного-маркетинга",
+          "text": "Пример из гостиничного маркетинга",
+          "level": 2
+        },
+        {
+          "id": "чек-лист-перед-обновлением",
+          "text": "Чек-лист перед обновлением",
+          "level": 2
+        },
+        {
+          "id": "главное",
+          "text": "Главное",
+          "level": 2
+        }
+      ],
+      "hasFaq": false,
+      "content": "<p>С 1 февраля 2027 года Яндекс меняет правила взаимодействия ключевых и минус-фраз. Для отелей это хороший повод проверить рекламные кампании: одни настройки могут мешать получать бронирования, другие после обновления перестанут защищать от нецелевых показов.</p>\n<h2 id=\"что-меняется\">Что меняется</h2>\n<p>Если минус-фраза полностью входит в ключевую, она перестанет действовать в соответствующей группе объявлений. В других группах, где такого пересечения нет, исключение продолжит работать.</p>\n<h2 id=\"пример-из-гостиничного-маркетинга\">Пример из гостиничного маркетинга</h2>\n<p>Представим отель с бесплатной парковкой. В рекламной кампании есть минус-слово «бесплатная», а в одной из групп — ключевая фраза «отель с бесплатной парковкой».</p>\n<p>Сейчас такое пересечение может ограничивать охват похожих целевых запросов. После обновления минус-слово перестанет применяться в этой группе, и показы смогут расшириться. Это полезно, если парковка действительно бесплатная. Но появится риск привлечь людей, которые ищут бесплатное проживание, а не платный номер.</p>\n<p>Решение — не удалять все минус-фразы подряд, а уточнить исключения под реальные услуги отеля.</p>\n<h2 id=\"чек-лист-перед-обновлением\">Чек-лист перед обновлением</h2>\n<ol>\n<li>В Единой перфоманс-кампании откройте инструмент «Управлять пересечениями».</li>\n<li>Проверьте конфликты на уровне групп, кампаний и общих наборов минус-фраз.</li>\n<li>Разделите целевые запросы (например, бесплатная парковка, завтрак включён) и явно неподходящие (например, бесплатное проживание, вакансии в отеле).</li>\n<li>Посмотрите вкладки «Подобрано» и «Исключено» в предпросмотре. Убедитесь, что полезные запросы остаются доступны, а нежелательные ограничены.</li>\n<li>После 1 февраля сравните поисковые запросы, расходы и стоимость подтверждённого бронирования с сопоставимым периодом. Учитывайте сезонность, цены и доступность номеров.</li>\n</ol>\n<h2 id=\"главное\">Главное</h2>\n<p>Рост кликов сам по себе ничего не значит. Если отель получает больше трафика, но не больше оплаченных бронирований, выгоду от обновления считать рано.</p>\n<p>Не стоит ждать февраля, чтобы разобраться в минус-фразах: инструменты проверки уже доступны в Директе.</p>\n<p>Источники: <a href=\"https://b2b.yandex.ru/adv/news/minus-frazy-novaya-logika-i-instrumenty-kontrolya\">анонс Яндекса от 11 декабря</a> и <a href=\"https://yandex.ru/support/direct/ru/keywords/negative-keywords\">справка Директа</a>.</p>\n",
+      "faq": [],
+      "tldr": null,
+      "tldrHtml": null,
+      "cta": null,
+      "llmsSummary": "С 1 февраля 2027 года меняется логика конфликтующих минус-фраз в Яндекс Директе. Объяснение на примере отеля с бесплатной парковкой, чек-лист проверки кампаний и оценка по подтверждённым бронированиям.",
+      "web4hotel": true
+    },
+    {
       "slug": "pmax-vs-search-lokalnyi-biznes",
       "title": "Performance Max vs Search: что выгоднее для локального бизнеса — кейс appliance repair в Bay Area",
       "description": "Разбор реального кейса: как CPA снизился с $500 до $13.91 после перехода с Search на Performance Max. Цифры по неделям, структура кампаний, уроки для локального бизнеса.",
@@ -2013,6 +2061,53 @@
     }
   ],
   "en": [
+    {
+      "slug": "minus-frazy-yandex-direct-oteli-2027",
+      "title": "Negative keywords in Yandex Direct: what hoteliers should check before February 1",
+      "description": "Yandex Direct is changing its negative keyword rules on February 1, 2027. A hotel parking example and a five-step campaign checklist.",
+      "date": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "category": "marketing",
+      "tags": [
+        "hotels",
+        "Yandex Direct",
+        "PPC",
+        "hotel marketing"
+      ],
+      "relatedService": "/en/for-hotels",
+      "cover": "cover.jpg",
+      "series": null,
+      "readingTime": 2,
+      "toc": [
+        {
+          "id": "what-is-changing",
+          "text": "What is changing?",
+          "level": 2
+        },
+        {
+          "id": "an-example-from-hotel-marketing",
+          "text": "An example from hotel marketing",
+          "level": 2
+        },
+        {
+          "id": "a-checklist-before-the-update",
+          "text": "A checklist before the update",
+          "level": 2
+        },
+        {
+          "id": "the-key-takeaway",
+          "text": "The key takeaway",
+          "level": 2
+        }
+      ],
+      "hasFaq": false,
+      "content": "<p>On February 1, 2027, Yandex is changing how keywords and negative keywords interact. Hotels should review their advertising campaigns: some settings may be limiting booking opportunities, while other exclusions may no longer filter out irrelevant impressions after the update.</p>\n<h2 id=\"what-is-changing\">What is changing?</h2>\n<p>If a negative keyword or phrase is fully contained in a target keyword, it will no longer apply in the affected ad group. In other ad groups where that overlap does not exist, the exclusion will continue to work.</p>\n<h2 id=\"an-example-from-hotel-marketing\">An example from hotel marketing</h2>\n<p>Imagine a hotel with free parking. The campaign has the negative keyword “free,” while one ad group targets “hotel with free parking.”</p>\n<p>Today, such an overlap may limit coverage of related, relevant searches. After the update, that negative keyword will stop applying in the ad group and reach may expand. This can be useful when the hotel genuinely offers free parking, but it may also bring in people looking for free accommodation rather than a paid room.</p>\n<p>The solution is not to delete all negative keywords. Refine exclusions based on the services the hotel actually offers.</p>\n<h2 id=\"a-checklist-before-the-update\">A checklist before the update</h2>\n<ol>\n<li>Open the overlap management tool in your Unified Performance Campaign.</li>\n<li>Review conflicts at the campaign, ad group and shared negative keyword list levels.</li>\n<li>Distinguish relevant searches (such as free parking or breakfast included) from clearly irrelevant ones (such as free accommodation or jobs at the hotel).</li>\n<li>Review the matched and excluded searches in the preview. Check that useful queries remain eligible and irrelevant queries are restricted.</li>\n<li>After February 1, compare search terms, spend and cost per confirmed booking against a comparable period. Account for seasonality, prices and room availability.</li>\n</ol>\n<h2 id=\"the-key-takeaway\">The key takeaway</h2>\n<p>More clicks alone do not tell you much. If a hotel receives more traffic but no more paid bookings, it is too early to claim that the update delivered value.</p>\n<p>There is no need to wait until February to review your negative keywords: the tools are already available in Yandex Direct.</p>\n<p>Sources: <a href=\"https://b2b.yandex.ru/adv/news/minus-frazy-novaya-logika-i-instrumenty-kontrolya\">Yandex announcement, December 11</a> and <a href=\"https://yandex.ru/support/direct/ru/keywords/negative-keywords\">Yandex Direct Help</a>.</p>\n",
+      "faq": [],
+      "tldr": null,
+      "tldrHtml": null,
+      "cta": null,
+      "llmsSummary": "Yandex Direct changes its handling of overlapping negative keywords on February 1, 2027. Includes a hotel parking example, campaign checklist and confirmed-booking metrics."
+    },
     {
       "slug": "pmax-vs-search-local-business",
       "title": "Performance Max vs Search: What Works Better for Local Business — An Appliance Repair Case Study from the Bay Area",
