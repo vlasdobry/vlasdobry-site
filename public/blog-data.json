@@ -1,6 +1,49 @@
 {
   "ru": [
     {
+      "slug": "snizhat-tsenu-otelyu-do-skidki",
+      "title": "Снижать цену на пустую дату? Три проверки до скидки",
+      "description": "Что проверить в календаре доступности, ценах конкурентов и экономике продаж, прежде чем снижать тариф на слабые даты.",
+      "date": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "category": "marketing",
+      "tags": [
+        "отели",
+        "ценообразование",
+        "аналитика",
+        "управление доходами"
+      ],
+      "relatedService": "/for-hotels",
+      "cover": "site-cover.jpg",
+      "series": null,
+      "readingTime": 3,
+      "toc": [
+        {
+          "id": "1-действительно-ли-номер-свободен",
+          "text": "1. Действительно ли номер свободен?",
+          "level": 2
+        },
+        {
+          "id": "2-цена-ли-мешает-получить-бронь",
+          "text": "2. Цена ли мешает получить бронь?",
+          "level": 2
+        },
+        {
+          "id": "3-сколько-дополнительных-продаж-окупит-скидку",
+          "text": "3. Сколько дополнительных продаж окупит скидку?",
+          "level": 2
+        }
+      ],
+      "hasFaq": false,
+      "content": "<p>До заезда несколько дней, номера свободны, а конкуренты стоят дешевле. Самое очевидное решение — снизить тариф. Но если цена не была причиной слабых продаж, отель просто отдаст часть маржи покупателям, которые и так готовы были забронировать.</p>\n<p>В справке Экстранета Яндекс Путешествий описаны календари раздела «Управление доходами»: сравнение цен по категориям номеров, динамика за сутки и показатели спроса и просмотров по событиям последних семи дней. Эти данные полезны для проверки гипотезы о цене.</p>\n<h2 id=\"1-действительно-ли-номер-свободен\">1. Действительно ли номер свободен?</h2>\n<p>Сверьте остаток в системе управления отелем, ограничения на продажи, минимальную длительность проживания и доступность категории на площадке. Номер, который закрыт для продаж, необязательно занят гостем. Убедитесь, что есть что продавать.</p>\n<h2 id=\"2-цена-ли-мешает-получить-бронь\">2. Цена ли мешает получить бронь?</h2>\n<p>Посмотрите на цены похожих отелей для той же категории, даты, числа гостей и условий. Завтрак, отмена, предоплата и бонусы могут объяснить разницу.</p>\n<p>В календаре Яндекс Путешествий для выбранной категории показывается минимальная доступная цена конкурента на этой площадке. При сравнении промоцен учитывайте, что не все скидки доступны каждому гостю. Сравните предложения так, как их реально видит покупатель.</p>\n<p>Затем проверьте спрос и долю людей, открывающих карточку после появления отеля в поиске или на карте. Эти показатели относятся к Яндекс Путешествиям; спрос считается для выбранной группы объектов. Просмотр страницы — не бронирование. Если спрос низкий, снижение цены само по себе не гарантирует новых гостей. Если спрос есть, но карточку редко открывают, проверьте также фото, позиционирование и условия размещения.</p>\n<h2 id=\"3-сколько-дополнительных-продаж-окупит-скидку\">3. Сколько дополнительных продаж окупит скидку?</h2>\n<p>Условный отель продаёт номера по 5 000 ₽. Комиссия канала — 15%, переменные расходы за прожитую номероночь — 1 200 ₽. Допустим, для продажи доступно не менее семи номероночей. Сравним два сценария: шесть прожитых номероночей по исходной цене или семь со скидкой 10%. Ранее оформленные брони не переоцениваем.</p>\n<ul>\n<li><strong>Без скидки:</strong> 6 × (5 000 × 0,85 − 1 200) = 18 300 ₽.</li>\n<li><strong>Со скидкой:</strong> 7 × (4 500 × 0,85 − 1 200) = 18 375 ₽.</li>\n</ul>\n<p>На шести номероночах скидка уменьшает вклад на 2 550 ₽. Седьмая прожитая номероночь приносит 2 625 ₽ после комиссии и переменных расходов. Разница — всего 75 ₽. Если со скидкой продадутся те же шесть ночей, вклад снизится до 15 750 ₽.</p>\n<p>Это вклад в покрытие постоянных расходов, а не чистая прибыль. Сценарий не предсказывает спрос и не гарантирует седьмую продажу.</p>\n<p>Поэтому тестировать тариф лучше на отдельных слабых датах, а не снижать цену всему объекту. Зафиксируйте прежний тариф, доступность и темп поступления бронирований; после завершения заездов сравните прожитые ночи, отмены и вклад после расходов с сопоставимыми датами. Если данных мало, результат останется гипотезой.</p>\n<p><strong>Источники:</strong> <a href=\"https://travel.yandex.ru/pro/sravnit-ceny-po-kategoriyam-nomerov-v-ekstranete/\">Яндекс Путешествия: сравнение цен по категориям номеров</a> · <a href=\"https://travel.yandex.ru/pro/upravlenie-dohodami/\">Справка по управлению доходами в Экстранете</a>.</p>\n",
+      "faq": [],
+      "tldr": null,
+      "tldrHtml": null,
+      "cta": null,
+      "llmsSummary": "Перед снижением тарифа отелю стоит проверить доступность номеров, сопоставимые цены, спрос и темп бронирований. Условный расчёт показывает, что при скидке 10% даже одна дополнительная прожитая номероночь может почти не увеличить вклад в покрытие постоянных расходов.",
+      "web4hotel": true
+    },
+    {
       "slug": "broni-padayut-ekonomika-kanalov-otelya",
       "title": "Брони падают. Как отелю понять, какие продажи ещё приносят деньги?",
       "description": "Предварительные итоги гостиничного рынка России за 2026 год и пример расчёта доходности продаж через сайт и агрегатор. Что управляющему проверить перед увеличением рекламного бюджета.",
@@ -2195,6 +2238,48 @@
     }
   ],
   "en": [
+    {
+      "slug": "snizhat-tsenu-otelyu-do-skidki",
+      "title": "Empty rooms on a slow date? Three checks before cutting rates",
+      "description": "Check availability, comparable competitor rates and booking economics before offering a discount on slow dates.",
+      "date": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "category": "marketing",
+      "tags": [
+        "hotels",
+        "pricing",
+        "analytics",
+        "revenue management"
+      ],
+      "relatedService": "/for-hotels",
+      "cover": "site-cover.jpg",
+      "series": null,
+      "readingTime": 3,
+      "toc": [
+        {
+          "id": "1-is-the-room-actually-available",
+          "text": "1. Is the room actually available?",
+          "level": 2
+        },
+        {
+          "id": "2-is-price-the-reason-guests-are-not-booking",
+          "text": "2. Is price the reason guests are not booking?",
+          "level": 2
+        },
+        {
+          "id": "3-how-many-extra-room-nights-would-pay-for-the-discount",
+          "text": "3. How many extra room nights would pay for the discount?",
+          "level": 2
+        }
+      ],
+      "hasFaq": false,
+      "content": "<p>Arrival is only a few days away, rooms are still available, and competitors are charging less. Cutting rates seems obvious. But if price is not the reason for slow sales, a hotel may simply give away margin to guests who would have booked anyway.</p>\n<p>Yandex Travel&#39;s Extranet documentation describes revenue management calendars for comparing rates by room category, tracking changes over 24 hours and reviewing demand and property-page views using events from the preceding seven days. These indicators help test whether price is the issue.</p>\n<h2 id=\"1-is-the-room-actually-available\">1. Is the room actually available?</h2>\n<p>Check inventory in your property management system, sales restrictions, minimum stay requirements and availability on the booking platform. A room closed for sale is not necessarily occupied. Make sure there is inventory to sell.</p>\n<h2 id=\"2-is-price-the-reason-guests-are-not-booking\">2. Is price the reason guests are not booking?</h2>\n<p>Compare similar hotels for the same room category, dates, number of guests and booking conditions. Breakfast, cancellation policy, prepayment and benefits can explain a price difference.</p>\n<p>For a selected room category, the Yandex Travel calendar shows the lowest available competitor rate on that platform. Not every guest qualifies for every promotion. Compare the offers as customers actually see them.</p>\n<p>Then review demand and the proportion of people who open the property page after seeing the hotel in search results or on the map. These are Yandex Travel indicators; demand covers the selected group of properties. A page view is not a booking. When demand is weak, a discount does not guarantee more guests. If demand exists but few people open your property page, also review photos, positioning and booking terms.</p>\n<h2 id=\"3-how-many-extra-room-nights-would-pay-for-the-discount\">3. How many extra room nights would pay for the discount?</h2>\n<p>Suppose a hotel charges RUB 5,000 per room night, pays a 15% channel commission and incurs RUB 1,200 in variable costs per occupied room night. Assume at least seven room nights are available for sale. Compare six occupied room nights at the original rate with seven at a 10% discount. Existing reservations are not repriced.</p>\n<ul>\n<li><strong>No discount:</strong> 6 × (5,000 × 0.85 − 1,200) = RUB 18,300.</li>\n<li><strong>With a discount:</strong> 7 × (4,500 × 0.85 − 1,200) = RUB 18,375.</li>\n</ul>\n<p>Discounting six room nights reduces contribution by RUB 2,550. The seventh occupied room night contributes RUB 2,625 after commission and variable costs. The difference is just RUB 75. If only six nights are sold at the discounted rate, contribution falls to RUB 15,750.</p>\n<p>This is contribution towards fixed costs, not net profit. The example is not a demand forecast and does not guarantee an additional sale.</p>\n<p>Test rates on selected slow dates rather than discounting the entire property. Record the previous rate, availability and booking pace. Once the stays are complete, compare occupied room nights, cancellations and contribution after costs with comparable dates. With too little data, the result remains a hypothesis.</p>\n<p><strong>Sources:</strong> <a href=\"https://travel.yandex.ru/pro/sravnit-ceny-po-kategoriyam-nomerov-v-ekstranete/\">Yandex Travel: comparing rates by room category (in Russian)</a> · <a href=\"https://travel.yandex.ru/pro/upravlenie-dohodami/\">Extranet revenue management documentation (in Russian)</a>.</p>\n",
+      "faq": [],
+      "tldr": null,
+      "tldrHtml": null,
+      "cta": null,
+      "llmsSummary": "Before cutting rates, hotels should check room availability, comparable rates, demand and booking pace. An illustrative 10% discount shows how one additional occupied room night may barely increase contribution towards fixed costs."
+    },
     {
       "slug": "broni-padayut-ekonomika-kanalov-otelya",
       "title": "Bookings are down. Which hotel sales channels still pay off?",
